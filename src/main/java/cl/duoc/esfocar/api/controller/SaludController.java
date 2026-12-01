@@ -1,3 +1,4 @@
+package cl.duoc.esfocar.api.controller;
 import java.util.Map;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
