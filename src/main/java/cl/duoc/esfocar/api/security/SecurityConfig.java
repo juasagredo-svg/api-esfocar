@@ -27,23 +27,19 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .cors(Customizer.withDefaults())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/quizzes/**", "/api/categorias/**", "/api/usuarios/**", "/api/notas/**", "/api/health").permitAll()
-                        .anyRequest().authenticated()
+                        .requestMatchers("/api/**", "/api/quizzes/**", "/api/categorias/**", "/api/usuarios/**", "/api/notas/**", "/api/health").permitAll()
+                        .anyRequest().permitAll()
                 );
         return http.build();
     }
 
-    // Sin esto, Spring Security bloquea las peticiones preflight (OPTIONS) del navegador
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
-        List<String> origenes = Arrays.stream(allowedOrigins.split(","))
-                .map(String::trim)
-                .filter(s -> !s.isEmpty())
-                .toList();
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOriginPatterns(origenes);
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        config.setAllowedOriginPatterns(List.of("*"));
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD"));
         config.setAllowedHeaders(List.of("*"));
+        config.setAllowCredentials(false);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
         return source;
