@@ -30,12 +30,12 @@ class UsuarioServiceTest {
         when(repo.findByEmail("ana@esfocar.cl")).thenReturn(Optional.empty());
         when(repo.save(any(Usuario.class))).thenAnswer(i -> i.getArgument(0));
 
-        Usuario u = service.registrar(new UsuarioDto(" Ana ", " ANA@esfocar.cl ", "ALUMNO", "profe@esfocar.cl"));
+        UsuarioDto u = service.registrar(new UsuarioDto(" Ana ", " ANA@esfocar.cl ", "ALUMNO", "1A", "profe@esfocar.cl"));
 
-        assertEquals("ana@esfocar.cl", u.getEmail());
-        assertEquals("Ana", u.getNombre());
-        assertEquals("ALUMNO", u.getRol());
-        assertEquals("profe@esfocar.cl", u.getCreadoPorEmail());
+        assertEquals("ana@esfocar.cl", u.email());
+        assertEquals("Ana", u.nombre());
+        assertEquals("ALUMNO", u.rol());
+        assertEquals("profe@esfocar.cl", u.createdBy());
         verify(repo).save(any(Usuario.class));
     }
 

@@ -2,8 +2,10 @@ package cl.duoc.esfocar.api.service;
 
 import cl.duoc.esfocar.api.dto.PreguntaDto;
 import cl.duoc.esfocar.api.dto.QuizDto;
+import cl.duoc.esfocar.api.model.Categoria;
 import cl.duoc.esfocar.api.model.Pregunta;
 import cl.duoc.esfocar.api.model.Quiz;
+import cl.duoc.esfocar.api.repository.CategoriaRepository;
 import cl.duoc.esfocar.api.repository.QuizRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,6 +28,9 @@ class QuizServiceTest {
     @Mock
     QuizRepository repo;
 
+    @Mock
+    CategoriaRepository categoriaRepository;
+
     @InjectMocks
     QuizService service;
 
@@ -43,10 +48,17 @@ class QuizServiceTest {
     void guardar_reemplazaLasPreguntasDeUnaTriviaExistente() {
         Quiz existente = quizConCorrectas(0, 1, 2);
         when(repo.findByTituloAndProfesorEmail("Trivia 1", "profe@esfocar.cl")).thenReturn(Optional.of(existente));
+        when(categoriaRepository.findById(1L)).thenReturn(Optional.of(new Categoria()));
         when(repo.save(any(Quiz.class))).thenAnswer(i -> i.getArgument(0));
-        PreguntaDto p = new PreguntaDto("¿Capital de Chile?", List.of("Lima", "Santiago", "Quito", "Bogotá"), 1, "Es Santiago");
+        PreguntaDto p = new PreguntaDto(
+            "¿Capital de Chile?",
+            List.of("Lima", "Santiago", "Quito", "Bogotá"),
+            1,
+            null,
+            null
+        );
 
-        Quiz guardado = service.guardar(new QuizDto(" Trivia 1 ", "PROFE@esfocar.cl", List.of(p)));
+        Quiz guardado = service.guardar(new QuizDto(" Trivia 1 ", "PROFE@esfocar.cl", "1a", 1L, List.of(p)));
 
         assertEquals(1, guardado.getPreguntas().size());
         assertEquals("¿Capital de Chile?", guardado.getPreguntas().get(0).getTexto());

@@ -1,37 +1,44 @@
 package cl.duoc.esfocar.api.model;
 
-import jakarta.persistence.ElementCollection;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
-import java.util.ArrayList;
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.List;
 
 @Entity
+@Table(name = "preguntas")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Pregunta {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @JsonIgnore
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "quiz_id", nullable = false)
+    private Quiz quiz;
+
+    @Column(nullable = false, columnDefinition = "TEXT")
     private String texto;
 
     @ElementCollection(fetch = FetchType.EAGER)
-    private List<String> opciones = new ArrayList<>();
+    @OrderColumn(name = "orden")
+    private List<String> opciones = new java.util.ArrayList<>();
 
-    private int correcta;
-    private String retroalimentacion;
+    @Column(nullable = false)
+    private int correcta; // índice de la opción correcta (0-3)
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public String getTexto() { return texto; }
-    public void setTexto(String texto) { this.texto = texto; }
-    public List<String> getOpciones() { return opciones; }
-    public void setOpciones(List<String> opciones) { this.opciones = opciones; }
-    public int getCorrecta() { return correcta; }
-    public void setCorrecta(int correcta) { this.correcta = correcta; }
-    public String getRetroalimentacion() { return retroalimentacion; }
-    public void setRetroalimentacion(String retroalimentacion) { this.retroalimentacion = retroalimentacion; }
+    @Column(columnDefinition = "TEXT")
+    private String feedbackCorrecto; // mensaje del profesor si acierta
+
+    @Column(columnDefinition = "TEXT")
+    private String feedbackIncorrecto; // mensaje del profesor si falla
 }

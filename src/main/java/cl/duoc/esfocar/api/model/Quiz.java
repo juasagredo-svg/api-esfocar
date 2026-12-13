@@ -1,34 +1,43 @@
 package cl.duoc.esfocar.api.model;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-
-import java.util.ArrayList;
+import jakarta.persistence.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
+@Table(name = "quizzes")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Quiz {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
     private String titulo;
+
+    @Column(nullable = false)
     private String profesorEmail;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-    private List<Pregunta> preguntas = new ArrayList<>();
+    @Column(nullable = false)
+    private String curso; // "1A", "1B"
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public String getTitulo() { return titulo; }
-    public void setTitulo(String titulo) { this.titulo = titulo; }
-    public String getProfesorEmail() { return profesorEmail; }
-    public void setProfesorEmail(String profesorEmail) { this.profesorEmail = profesorEmail; }
-    public List<Pregunta> getPreguntas() { return preguntas; }
-    public void setPreguntas(List<Pregunta> preguntas) { this.preguntas = preguntas; }
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "categoria_id", nullable = false)
+    private Categoria categoria;
+
+    @Column(name = "creado_en")
+    private LocalDateTime creadoEn;
+
+    @OneToMany(mappedBy = "quiz", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    private List<Pregunta> preguntas = new java.util.ArrayList<>();
+
+    @PrePersist
+    protected void onCreate() {
+        this.creadoEn = LocalDateTime.now();
+    }
 }

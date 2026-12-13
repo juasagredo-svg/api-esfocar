@@ -7,7 +7,8 @@ import jakarta.validation.constraints.Pattern;
 public record UsuarioDto(
         @NotBlank String nombre,
         @NotBlank @Email String email,
-        @NotBlank @Pattern(regexp = "PROFESOR|ALUMNO") String rol,
-        String creadoPorEmail
+        @NotBlank @Pattern(regexp = "ADMIN|PROFESOR|ALUMNO") String rol,
+        String cursoAsignado,
+        String createdBy
 ) {
 }

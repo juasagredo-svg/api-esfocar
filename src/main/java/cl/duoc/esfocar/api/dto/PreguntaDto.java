@@ -12,6 +12,7 @@ public record PreguntaDto(
         @NotBlank String texto,
         @NotNull @Size(min = 4, max = 4) List<String> opciones,
         @Min(0) @Max(3) int correcta,
-        String retroalimentacion
+        String feedbackCorrecto,
+        String feedbackIncorrecto
 ) {
 }
