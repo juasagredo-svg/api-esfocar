@@ -94,7 +94,7 @@ public class QuizController {
         return service.agregarPregunta(quizId, dto);
     }
 
-    @PostMapping("/responder")
+    @PostMapping({"/responder", "/api/quizzes/responder"})
     public RespuestaDto responder(@RequestBody RespuestaEnviarDto dto) {
         return service.responder(dto.alumnoId(), dto);
     }
